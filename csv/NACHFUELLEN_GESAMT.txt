@@ -4,3 +4,5 @@ Pinterest nachfüllen (Mr. Iron, de.pinterest.com/MrIroneduki). Pinterest erlaub
 2. cd /home/claude/mriron-pins && git pull -q && python3 csv/refill.py '<Liste>' <Anzahl>. Bei batch 0: fertig.
 3. https://de.pinterest.com/settings/bulk-create-pins öffnen. Inhalt von csv/batch.json (JSON-String) per javascript_tool als String c einsetzen: new File([c],'pins.csv',{type:'text/csv'}) per DataTransfer in #csv-input, change-Event auslösen, 6 s warten, „Hochladen erfolgreich!“ prüfen, Button „Alles klar!“ klicken. Tab schließen.
 4. Nächste Runde mit send_later in 2 Tagen um ca. 17:40 MEZ in diese Sitzung legen (gleicher Text), solange noch_offen > 0. Iron nur kurz berichten (hochgeladen, geplant bis, verpasst) oder bei Problemen.
+
+WICHTIG (Lehre 11./12.12.2026): Pinterest verarbeitet Bulk-Uploads manchmal erst Stunden später. Fehlen Pins nach dem Upload, NICHT am selben Tag erneut hochladen (sonst Dubletten). Die nächste reguläre Runde holt fehlende Pins automatisch nach. Vor dem Upload die geplante Liste auf doppelte Titel zur selben Uhrzeit prüfen.
